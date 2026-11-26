@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const projects = await ProjectsAPI.getProjects();
       renderFeaturedHero(projects);
       renderCategoryRows(projects);
+      renderReleaseHistory(projects);
       setupCarouselButtons();
     } catch (e) {
       console.error("Index initialization error: ", e);
@@ -209,4 +210,60 @@ function hideLoadingScreen() {
       }, 600);
     }, 450); // Small delay to feel smooth
   }
+}
+
+// Render dynamic Release History
+function renderReleaseHistory(projects) {
+  const container = document.getElementById('releaseHistoryContainer');
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  // Group projects by year
+  const grouped = projects.reduce((acc, project) => {
+    const year = project.year || 'Unknown';
+    if (!acc[year]) acc[year] = [];
+    acc[year].push(project);
+    return acc;
+  }, {});
+
+  // Sort years descending
+  const years = Object.keys(grouped).sort((a, b) => {
+    if (a === 'Unknown') return 1;
+    if (b === 'Unknown') return -1;
+    return b - a;
+  });
+
+  years.forEach(year => {
+    const yearGroup = document.createElement('div');
+    yearGroup.className = 'timeline-year-group';
+    
+    // Header
+    const yearHeader = document.createElement('div');
+    yearHeader.className = 'timeline-year-header';
+    yearHeader.textContent = year;
+    yearGroup.appendChild(yearHeader);
+
+    const nodesContainer = document.createElement('div');
+    nodesContainer.className = 'timeline-nodes';
+
+    // Group items
+    grouped[year].forEach((project, index) => {
+      const a = document.createElement('a');
+      a.href = `projects/project.html?id=${project.id}`;
+      a.className = 'timeline-node-card';
+
+      a.innerHTML = `
+        <div class="timeline-node-number">${index + 1}</div>
+        <div>
+          <h4 class="timeline-node-title">${project.title}</h4>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">${project.category || 'Project'}</div>
+        </div>
+      `;
+      nodesContainer.appendChild(a);
+    });
+
+    yearGroup.appendChild(nodesContainer);
+    container.appendChild(yearGroup);
+  });
 }

@@ -136,7 +136,7 @@
       <section class="category-row reveal">
         <h2 class="row-title">Mini Projects</h2>
         <div class="cards-carousel-container">
-          <button class="carousel-btn left" aria-label="Scroll left">◀</button>
+          <button class="carousel-btn left" aria-label="Scroll left">&lt;&lt;</button>
           <div class="cards-carousel" id="mini-carousel">
             <!-- Dynamic project cards go here -->
           </div>
@@ -158,7 +158,7 @@
         <div class="bts-item">
           <div class="bts-title-row">
             <h3 class="bts-subtitle">Frontend</h3>
-            <span class="bts-icon">🎨</span>
+            <span class="bts-icon"></span>
           </div>
           <div class="progress-group">
             <div>
@@ -186,7 +186,7 @@
         <div class="bts-item">
           <div class="bts-title-row">
             <h3 class="bts-subtitle">Backend</h3>
-            <span class="bts-icon">⚙️</span>
+            <span class="bts-icon"></span>
           </div>
           <div class="progress-group">
             <div>
@@ -214,7 +214,7 @@
         <div class="bts-item">
           <div class="bts-title-row">
             <h3 class="bts-subtitle">Databases & AI</h3>
-            <span class="bts-icon">🧠</span>
+            <span class="bts-icon"></span>
           </div>
           <div class="progress-group">
             <div>
@@ -242,72 +242,10 @@
 
     <!-- Release History Section -->
     <section class="reveal" id="releases" style="margin-top: 100px;">
-      <h2 class="row-title">📅 Release History</h2>
+      <h2 class="row-title">Release History</h2>
       
-      <div class="timeline-module">
-        <!-- Year 2026 -->
-        <div class="timeline-year-group">
-          <div class="timeline-year-header">2026</div>
-          <div class="timeline-nodes">
-            
-            <a href="projects/project.html?id=khoj" class="timeline-node-card">
-              <div class="timeline-node-number">1</div>
-              <div>
-                <h4 class="timeline-node-title">Khoj</h4>
-                <div style="font-size: 0.75rem; color: var(--text-muted);">Smart Parking</div>
-              </div>
-            </a>
-            
-            <a href="projects/project.html?id=hastakala" class="timeline-node-card">
-              <div class="timeline-node-number">2</div>
-              <div>
-                <h4 class="timeline-node-title">Hastakala</h4>
-                <div style="font-size: 0.75rem; color: var(--text-muted);">Handmade E-store</div>
-              </div>
-            </a>
-
-            <a href="projects/project.html?id=chatsphere" class="timeline-node-card">
-              <div class="timeline-node-number">3</div>
-              <div>
-                <h4 class="timeline-node-title">ChatSphere</h4>
-                <div style="font-size: 0.75rem; color: var(--text-muted);">Random Chat Rooms</div>
-              </div>
-            </a>
-
-            <a href="projects/project.html?id=lostfound" class="timeline-node-card">
-              <div class="timeline-node-number">4</div>
-              <div>
-                <h4 class="timeline-node-title">Lost & Found</h4>
-                <div style="font-size: 0.75rem; color: var(--text-muted);">Lost & Found Locator</div>
-              </div>
-            </a>
-
-          </div>
-        </div>
-
-        <!-- Year 2025 -->
-        <div class="timeline-year-group">
-          <div class="timeline-year-header">2025</div>
-          <div class="timeline-nodes">
-            
-            <div class="timeline-node-card" style="cursor: default;">
-              <div class="timeline-node-number">1</div>
-              <div>
-                <h4 class="timeline-node-title">Mini Games</h4>
-                <div style="font-size: 0.75rem; color: var(--text-muted);">Brainy Snake Game</div>
-              </div>
-            </div>
-
-            <div class="timeline-node-card" style="cursor: default;">
-              <div class="timeline-node-number">2</div>
-              <div>
-                <h4 class="timeline-node-title">Portfolio v1</h4>
-                <div style="font-size: 0.75rem; color: var(--text-muted);">Designs/Visuals</div>
-              </div>
-            </div>
-
-          </div>
-        </div>
+      <div class="timeline-module" id="releaseHistoryContainer">
+        <!-- Dynamic content injected by app.js -->
       </div>
     </section>
   </main>
@@ -317,7 +255,7 @@
     <button class="search-close-btn" id="searchCloseBtn" aria-label="Close search">✕</button>
     
     <div class="search-header-box">
-      <span class="search-icon-inside">🔍</span>
+      <span class="search-icon-inside"></span>
       <input type="text" class="search-input-field" id="searchInputField" placeholder="Search by project name, category, or stack tag...">
     </div>
 
